@@ -1,0 +1,27 @@
+## Problema 69:Solicitar al usuario que ingresa su dirección email. Imprimir un mensaje indicando si la dirección, es válida o no. Valiendose de una función para decidir si una dirección se considerá valida si contiene el simbolo "@"
+
+
+def email_valido(email):
+    """
+    Verifica si una dirección de email contiene el símbolo @
+    
+    Parámetros:
+    email: string con la dirección a verificar
+    
+    Retorna:
+    True si contiene @, False en caso contrario
+    """
+    return '@' in email
+
+print("=" * 60)
+print(" VALIDADOR DE EMAILS ".center(60))
+print("=" * 60 + "\n")
+
+email_usuario = input("Ingresa tu dirección de email: ").strip()
+
+if email_valido(email_usuario):
+    print(f"\n El email '{email_usuario}' ES VÁLIDO (contiene @)")
+else:
+    print(f"\n El email '{email_usuario}' NO ES VÁLIDO (no contiene @)")
+
+print("\n" + "=" * 60)

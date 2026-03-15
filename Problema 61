@@ -1,0 +1,12 @@
+## Problema 61: Crear una función que recibe base y altura de un rectangulo para calcular peimetro y delvolver su valor 
+
+def perimetro_rectangulo(base, altura):
+    perimetro = 2 * (base + altura)
+    return perimetro
+
+base_del_rectangulo = float(input("Ingresa la base:"))
+altura_del_rectangulo = float(input("Ingresa la altura:"))
+
+resultado = perimetro_rectangulo(base_del_rectangulo, altura_del_rectangulo)
+
+print(f"\nEl perimetro del rectangulo es: {resultado}")

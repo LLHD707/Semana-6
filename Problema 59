@@ -1,0 +1,36 @@
+## Problema 59: Crear la función que calcule la sumatoria
+
+def llenar_lista_numeros():
+    numeros = []
+    
+    while True:
+        entrada = input("Ingresa un número (o 'fin' para terminar): ")
+        
+        if entrada.lower() == 'fin':
+            break
+        
+        try:
+            numero = float(entrada)
+            numeros.append(numero)
+            print(f"✓ {numero} agregado")
+        except ValueError:
+            print(" Error: Debes ingresar un número válido")
+    
+    return numeros
+
+
+def sumatoria(lista_numeros):
+    suma = 0
+    for numero in lista_numeros:
+        suma = suma + numero
+    return suma
+
+
+print("=== CALCULAR SUMATORIA ===\n")
+
+mis_numeros = llenar_lista_numeros()
+
+total = sumatoria(mis_numeros)
+
+print(f"\n Lista: {mis_numeros}")
+print(f" Sumatoria: {total}")

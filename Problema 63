@@ -1,0 +1,46 @@
+## Problemas 63: Escribir una función que reciba una lista y devuelva a otra lista con sus cuadrados 
+
+
+def obtener_cuadrados(lista_original):
+    lista_cuadrados = []
+    
+    for numero in lista_original:
+        lista_cuadrados.append(numero * numero)
+    
+    return lista_cuadrados
+
+def llenar_lista_numeros():
+    numeros = []
+    
+    while True:
+        entrada = input("Ingresa un número (o 'fin' para terminar): ")
+        
+        if entrada.lower() == 'fin':
+            break
+        
+        try:
+            numero = float(entrada)
+            numeros.append(numero)
+        except ValueError:
+            print(" Error: Ingresa un número válido")
+    
+    return numeros
+
+print("=== CALCULAR CUADRADOS DE UNA LISTA ===\n")
+
+mis_numeros = llenar_lista_numeros()
+
+if len(mis_numeros) > 0:
+
+    cuadrados = obtener_cuadrados(mis_numeros)
+    
+    print(f"\n Lista original: {mis_numeros}")
+    print(f" Lista de cuadrados: {cuadrados}")
+    
+    print("\n TABLA DE VALORES:")
+    print("   Número → Cuadrado")
+    print("   " + "-" * 20)
+    for i in range(len(mis_numeros)):
+        print(f"   {mis_numeros[i]} → {cuadrados[i]}")
+else:
+    print("\n No ingresaste ningún número")

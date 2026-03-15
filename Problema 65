@@ -1,0 +1,70 @@
+## Problema 65: Escribir un programa que pida números al usuario, mostrar el factorial de cada uno y, al finalizar, la cantidad total de números leídos en total. Utilizar una o más funciones, según sea necesario.
+
+
+def factorial(n):
+    """
+    Calcula el factorial de un número
+    
+    Parámetros:
+    n: número entero no negativo
+    
+    Retorna:
+    El factorial de n, o None si n es negativo
+    """
+    if n < 0:
+        return None
+    
+    if n == 0 or n == 1:
+        return 1
+    
+    resultado = 1
+    for i in range(2, n + 1):
+        resultado *= i
+    
+    return resultado
+
+
+def programa_factorial():
+    """
+    Función principal que controla el programa
+    Pide números, calcula factoriales y lleva el conteo
+    """
+    print("=== CALCULADORA DE FACTORIALES ===\n")
+    print("(Escribe 'fin' para terminar)\n")
+    
+    contador = 0
+    
+    while True:
+        # Pedir número al usuario
+        entrada = input(" Ingresa un número: ")
+        
+        if entrada.lower() == 'fin':
+            break
+        
+        try:
+            numero = int(entrada)
+            
+            if numero < 0:
+                print(" El factorial no está definido para números negativos\n")
+                continue
+            
+            # Calcular factorial
+            resultado = factorial(numero)
+            
+            # Incrementar contador
+            contador += 1
+            
+            # Mostrar resultado
+            print(f" {numero}! = {resultado}\n")
+            
+        except ValueError:
+            print(" Debes ingresar un número entero válido\n")
+    
+    # Al final, mostrar el total
+    print("\n" + "=" * 40)
+    print(f" TOTAL DE NÚMEROS PROCESADOS: {contador}")
+    print("=" * 40)
+    print(" ¡Hasta luego!")
+
+
+programa_factorial()

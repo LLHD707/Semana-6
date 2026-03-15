@@ -1,0 +1,164 @@
+## Problema 67: Crear la función ordena creciente una lista que recibe y la regresa crear la función orena decreciente una lista que recibe y la regresa. Crear la función elimina elimina por índice (pop) que recibe y regresa el valor eliminado. Crear la dunción elimina por dato (remove) y regresa la lista. Crear la función que calcula promedios, máx y min y regresa los 3 valores. Usar todas esas funciones para crear un programa que pueda realizar todos esos calculos 
+
+
+def ordenar_creciente(lista):
+    """Ordena una lista de menor a mayor"""
+    lista_ordenada = lista.copy()
+    lista_ordenada.sort()
+    return lista_ordenada
+
+
+def ordenar_decreciente(lista):
+    """Ordena una lista de mayor a menor"""
+    lista_ordenada = lista.copy()
+    lista_ordenada.sort(reverse=True)
+    return lista_ordenada
+
+
+def eliminar_por_indice(lista, indice):
+    """Elimina un elemento por su índice y devuelve el valor eliminado"""
+    if indice < 0 or indice >= len(lista):
+        return None
+    return lista.pop(indice)
+
+
+def eliminar_por_dato(lista, valor):
+    """Elimina la primera aparición de un valor y devuelve la lista"""
+    if valor in lista:
+        lista.remove(valor)
+    return lista
+
+def estadisticas(lista):
+    """Calcula promedio, máximo y mínimo"""
+    if len(lista) == 0:
+        return (0, 0, 0)
+    
+    promedio = sum(lista) / len(lista)
+    maximo = max(lista)
+    minimo = min(lista)
+    
+    return (promedio, maximo, minimo)
+
+def menu_principal():
+    """Función principal que integra todo"""
+    print("=" * 60)
+    print(" SISTEMA DE GESTIÓN DE LISTAS ".center(60))
+    print("=" * 60 + "\n")
+    
+    print("Primero, vamos a crear una lista de números:")
+    numeros = []
+    
+    while True:
+        entrada = input("  Ingresa un número (o 'fin' para terminar): ")
+        
+        if entrada.lower() == 'fin':
+            break
+        
+        try:
+            num = float(entrada)
+            if num.is_integer():
+                numeros.append(int(num))
+            else:
+                numeros.append(num)
+            print(f"  ✓ {num} agregado")
+        except ValueError:
+            print("   Ingresa un número válido")
+    
+    if len(numeros) == 0:
+        print("\n No ingresaste números. Usando lista de ejemplo...")
+        numeros = [15, 8, 23, 42, 4, 16, 8, 15, 9, 10]
+        print(f"   Lista: {numeros}")
+    
+    # Menú de operaciones
+    while True:
+        print("\n" + "=" * 60)
+        print(" MENÚ DE OPERACIONES".center(60))
+        print("=" * 60)
+        print("1. Mostrar lista actual")
+        print("2. Ordenar creciente (menor a mayor)")
+        print("3. Ordenar decreciente (mayor a menor)")
+        print("4. Eliminar por ÍNDICE (pop)")
+        print("5. Eliminar por VALOR (remove)")
+        print("6. Calcular estadísticas (promedio, máx, mín)")
+        print("7. SALIR")
+        print("-" * 60)
+        
+        opcion = input("👉 Selecciona una opción (1-7): ").strip()
+        
+        if opcion == "1":
+            print(f"\n📋 Lista actual: {numeros}")
+            print(f"   Cantidad: {len(numeros)} elementos")
+        
+        elif opcion == "2":
+            if len(numeros) == 0:
+                print(" La lista está vacía")
+            else:
+                ordenada = ordenar_creciente(numeros)
+                print(f"\n Lista original: {numeros}")
+                print(f" Ordenada creciente: {ordenada}")
+        
+        elif opcion == "3":
+            if len(numeros) == 0:
+                print(" La lista está vacía")
+            else:
+                ordenada = ordenar_decreciente(numeros)
+                print(f"\n Lista original: {numeros}")
+                print(f" Ordenada decreciente: {ordenada}")
+        
+        elif opcion == "4":
+            if len(numeros) == 0:
+                print(" La lista está vacía")
+                continue
+            
+            print(f"\n Lista actual: {numeros}")
+            try:
+                idx = int(input(f"Ingresa el índice a eliminar (0-{len(numeros)-1}): "))
+                eliminado = eliminar_por_indice(numeros, idx)
+                
+                if eliminado is not None:
+                    print(f" Elemento '{eliminado}' eliminado")
+                    print(f" Nueva lista: {numeros}")
+                else:
+                    print(f" Índice {idx} no válido")
+            except ValueError:
+                print(" Ingresa un número entero válido")
+        
+        elif opcion == "5":
+            if len(numeros) == 0:
+                print(" La lista está vacía")
+                continue
+            
+            print(f"\n Lista actual: {numeros}")
+            valor = input("Ingresa el valor a eliminar: ")
+            
+            try:
+                valor_num = float(valor)
+                if valor_num in numeros:
+                    numeros = eliminar_por_dato(numeros, valor_num)
+                    print(f" Primera aparición de '{valor_num}' eliminada")
+                    print(f" Nueva lista: {numeros}")
+                else:
+                    print(f" El valor {valor_num} no está en la lista")
+            except ValueError:
+                print(" Ingresa un número válido")
+        
+        elif opcion == "6":
+            if len(numeros) == 0:
+                print(" La lista está vacía")
+            else:
+                prom, maxi, mini = estadisticas(numeros)
+                print(f"\n ESTADÍSTICAS:")
+                print(f"   • Promedio: {prom:.2f}")
+                print(f"   • Máximo: {maxi}")
+                print(f"   • Mínimo: {mini}")
+        
+        elif opcion == "7":
+            print("\n ¡Gracias por usar el sistema!")
+            break
+        
+        else:
+            print(" Opción no válida. Intenta del 1 al 7")
+
+
+if __name__ == "__main__":
+    menu_principal()

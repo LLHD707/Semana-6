@@ -1,0 +1,38 @@
+## Problema 60: Crear la función promedio usando la función sumatoria 
+
+def sumatoria(lista):
+    """
+    Calcula la suma de todos los elementos de una lista
+    
+    Parámetros:
+    lista: lista de números
+    
+    Retorna:
+    La suma total
+    """
+    suma = 0
+    for numero in  lista:
+        suma += numero
+    return suma
+def promedio(lista):
+    """
+    Calcula el promedio de los elementos de una lista
+    REUTILIZA la función sumatoria()
+    
+    Parámetros:
+    lista: lista de números
+    
+    Retorna:
+    El promedio (suma / cantidad)
+    """
+    if len(lista) == 0:
+        return 0
+    
+    total = sumatoria(lista)
+    cantidad = len(lista)
+
+    return total / cantidad
+
+print("=" * 70)
+print("FUNCIÓN PROMEDIO USANDO SUMATORIA".center(70))
+print("=" * 70 + "\n")

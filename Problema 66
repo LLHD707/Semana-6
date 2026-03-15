@@ -1,0 +1,52 @@
+## Problema 66: De una lista de nombres y calificaciones separar los que tengan calificacion reprobatoria y guardar los nombres en una nueva lista. La función devuelve la lista de nombres reprobados 
+
+def obtener_reprobados(nombres, calificaciones):
+    if len(nombres) != len(calificaciones):
+        return []
+    
+    reprobados = []
+    for i in range(len(nombres)):
+        if calificaciones[i] < 6:
+            reprobados.append(nombres[i])
+    return reprobados
+
+def llenar_datos():
+    """Función para que el usuario ingrese nombres y calificaciones"""
+    nombres = []
+    calificaciones = []
+    
+    print("\n INGRESO DE ALUMNOS (escribe 'fin' para terminar)")
+    
+    while True:
+        nombre = input("\nNombre del alumno: ").strip()
+        if nombre.lower() == 'fin':
+            break
+        
+        try:
+            nota = float(input(f"Calificación de {nombre}: "))
+            if 0 <= nota <= 10:
+                nombres.append(nombre)
+                calificaciones.append(nota)
+                print(f"✓ {nombre} registrado")
+            else:
+                print(" La calificación debe estar entre 0 y 10")
+        except ValueError:
+            print(" Ingresa un número válido")
+    
+    return nombres, calificaciones
+
+# Programa principal
+print("=== FILTRAR ALUMNOS REPROBADOS ===\n")
+
+alumnos, notas = llenar_datos()
+
+if len(alumnos) > 0:
+    print(f"\n Total de alumnos registrados: {len(alumnos)}")
+    
+    reprobados = obtener_reprobados(alumnos, notas)
+    
+    print(f"\n Alumnos reprobados ({len(reprobados)}):")
+    for nombre in reprobados:
+        print(f"   • {nombre}")
+else:
+    print(" No se registraron alumnos")
